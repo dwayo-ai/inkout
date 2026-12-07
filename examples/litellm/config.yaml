@@ -1,0 +1,13 @@
+model_list:
+  - model_name: demo
+    litellm_params:
+      model: openai/gpt-4o
+      api_base: http://127.0.0.1:4010/v1   # the fake provider in fake_upstream.py
+      api_key: not-a-real-key
+
+guardrails:
+  - guardrail_name: inkout
+    litellm_params:
+      guardrail: inkout_guardrail.Guardrail
+      mode: [pre_call, post_call]
+      default_on: true

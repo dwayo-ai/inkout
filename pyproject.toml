@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inkout"
+version = "0.1.0.dev0"
+description = "Ink out personal data before it reaches the LLM. US, EU and India, reversible."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Dwayo AI", email = "dev@dwayo.ai" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["pii", "redaction", "llm", "privacy", "gdpr", "dpdp", "hipaa", "presidio", "aadhaar"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+# transformers 5.x cannot load the default model's tokenizer (seen with gliner 0.2.30), hence the pin
+ner = ["gliner>=0.2.7", "transformers>=4.40,<5", "sentencepiece", "protobuf"]
+crypt = ["cryptography>=42"]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.34"]
+litellm = ["litellm>=1.50"]
+presidio = ["presidio-analyzer>=2.2"]
+all = ["inkout[ner,crypt,openai,anthropic,litellm,presidio]"]
+dev = [
+  "pytest>=8",
+  "hypothesis>=6.100",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "python-stdnum>=1.20",
+  "cryptography>=42",
+  "openai>=1.40",
+  "anthropic>=0.34",
+  "build>=1.2",
+]
+
+[project.urls]
+Homepage = "https://dwayo.ai/engineering-resources/"
+Repository = "https://github.com/dwayo-ai/inkout"
+Issues = "https://github.com/dwayo-ai/inkout/issues"
+Changelog = "https://github.com/dwayo-ai/inkout/blob/main/CHANGELOG.md"
+
+[project.scripts]
+inkout = "inkout.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inkout"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/inkout", "tests", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: property and benchmark tests that take a few seconds"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "B011"]
+"src/inkout/bench/*" = ["E501"]
+"src/inkout/detectors/*" = ["E501"]
+"examples/*" = ["E501"]
+"scripts/*" = ["E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src/inkout"]
+
+[[tool.mypy.overrides]]
+module = ["gliner.*", "litellm.*", "presidio_analyzer.*", "cryptography.*"]
+ignore_missing_imports = true

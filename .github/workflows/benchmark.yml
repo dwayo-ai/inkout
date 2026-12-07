@@ -1,0 +1,60 @@
+name: Benchmark
+
+# Regenerates the accuracy numbers on every pull request and comments any change against the
+# base branch, so a rule that trades precision for recall is visible before it merges.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Benchmark this branch
+        run: inkout bench --docs 2000 --seed 7 > head.txt
+      - name: Benchmark the base branch
+        run: |
+          git checkout origin/${{ github.base_ref }} -- src
+          python -m pip install -e .
+          inkout bench --docs 2000 --seed 7 > base.txt
+          git checkout ${{ github.sha }} -- src
+      - name: Comment the change
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "<!-- inkout-benchmark -->"
+            echo "### Benchmark"
+            if diff -u base.txt head.txt > change.diff; then
+              echo "No change in accuracy against \`${{ github.base_ref }}\`."
+            else
+              echo "Change against \`${{ github.base_ref }}\` (synthetic data, seed 7):"
+              echo '```diff'
+              cat change.diff
+              echo '```'
+            fi
+            echo
+            echo "<details><summary>This branch</summary>"
+            echo
+            cat head.txt
+            echo
+            echo "</details>"
+          } > comment.md
+          existing=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --jq '[.[] | select(.body | startswith("<!-- inkout-benchmark -->"))][0].id // empty')
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${{ github.repository }}/issues/comments/$existing" -F body=@comment.md
+          else
+            gh pr comment "$PR" --body-file comment.md
+          fi

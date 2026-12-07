@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inkout-be"
+version = "0.1.0"
+description = "Belgium national register number detector for inkout"
+requires-python = ">=3.10"
+dependencies = ["inkout"]
+
+[project.entry-points."inkout.detectors"]
+belgium = "inkout_be:detectors"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inkout_be"]
