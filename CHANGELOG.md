@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 - 2026-12-08
+
+### Changed
+
+- Package homepage and README now link to the project page on dwayo.ai, and the README says where to get a second pair of eyes on a PII rollout.
+
 ## 0.1.0 - 2026-12-08
 
 First public release.

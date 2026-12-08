@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "inkout"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ink out personal data before it reaches the LLM. US, EU and India, reversible."
 readme = "README.md"
 license = "Apache-2.0"
@@ -47,7 +47,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://dwayo.ai/engineering-resources/"
+Homepage = "https://dwayo.ai/engineering-resources/inkout/"
 Repository = "https://github.com/dwayo-ai/inkout"
 Issues = "https://github.com/dwayo-ai/inkout/issues"
 Changelog = "https://github.com/dwayo-ai/inkout/blob/main/CHANGELOG.md"

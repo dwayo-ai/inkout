@@ -295,6 +295,10 @@ python scripts/update_readme.py     # refresh the generated tables
 
 Tests cover every validator against published vectors and against [python-stdnum](https://arthurdejong.org/python-stdnum/) as an independent implementation, a round-trip property (`restore(redact(x)) == x`) on 10,000 generated documents, streaming at every chunk size, golden message formats, the real OpenAI and Anthropic SDK clients against a local server, the LiteLLM guardrail, and a ReDoS check on every regex.
 
+## Beyond the library
+
+inkout covers detection and restore. It does not decide which regions and profiles fit your data, where the vault and logs live, or what your models do with placeholders. If you want a second pair of eyes on a PII rollout, [Dwayo AI](https://dwayo.ai/engineering-resources/inkout/) offers a fixed-scope PII-safe LLM rollout review for one workflow. [Book a call](https://meetings-na2.hubspot.com/devji/ai-discovery).
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
