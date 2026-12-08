@@ -30,6 +30,7 @@ from stdnum.in_ import pan as sd_pan  # noqa: E402
 from stdnum.it import codicefiscale as sd_cf  # noqa: E402
 from stdnum.it import iva as sd_it_iva  # noqa: E402
 from stdnum.nl import bsn as sd_bsn  # noqa: E402
+from stdnum.pt import nif as sd_pt_nif  # noqa: E402
 from stdnum.us import ein as sd_ein  # noqa: E402
 from stdnum.us import itin as sd_itin  # noqa: E402
 from stdnum.us import ssn as sd_ssn  # noqa: E402
@@ -112,6 +113,8 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.pt_nif("999999990") and v.pt_nif("501964843")
+    assert not v.pt_nif("999999991") and not v.pt_nif("012345678") and not v.pt_nif("12345678")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -204,6 +207,8 @@ def test_eu_numbers_agree_with_stdnum() -> None:
     for _ in range(3000):
         s = digits(9)
         agree(v.nl_bsn(s), sd_bsn.is_valid(s), s, "bsn")
+        pt = digits(9)
+        agree(v.pt_nif(pt), sd_pt_nif.is_valid(pt), pt, "pt nif")
         d = digits(8)
         dni = d + RNG.choice("TRWAGMYFPDXBNJZSQVHLCKE")
         agree(v.es_dni(dni), sd_es_dni.is_valid(dni), dni, "dni")

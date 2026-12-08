@@ -473,6 +473,19 @@ def nl_bsn(digits: str) -> bool:
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
 
 
+def pt_nif_check(first8: str) -> str:
+    """Check digit of a Portuguese NIF: weights 9..2, mod 11, remainders 0 and 1 give 0."""
+    total = sum(w * (ord(c) - 48) for w, c in zip(range(9, 1, -1), first8, strict=True))
+    return str((11 - total) % 11 % 10)
+
+
+def pt_nif(digits: str) -> bool:
+    """Portuguese NIF/NIPC: 9 digits, first digit not 0, mod-11 check digit."""
+    if len(digits) != 9 or not is_ascii_digits(digits) or digits[0] == "0":
+        return False
+    return pt_nif_check(digits[:8]) == digits[8]
+
+
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
 
 
