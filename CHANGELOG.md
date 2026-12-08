@@ -13,6 +13,7 @@ First public development version (0.1.0).
 
 ### Fixed
 
+- The command line crashed with `UnicodeEncodeError` on Windows when output went to a pipe (cp1252). It now reads and writes UTF-8 everywhere.
 - `repr()` of a `Finding` (and so of a `Redaction`) no longer prints the raw matched value.
 
 - Email addresses with accented letters in the domain or local part (`jörg@bücher.de`) are now detected.

@@ -26,7 +26,12 @@ SECTIONS = {
 
 def run(args: list[str]) -> str:
     out = subprocess.run(
-        [sys.executable, "-m", "inkout.cli", *args], capture_output=True, text=True, check=True, cwd=ROOT
+        [sys.executable, "-m", "inkout.cli", *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+        cwd=ROOT,
     )
     return out.stdout.strip()
 

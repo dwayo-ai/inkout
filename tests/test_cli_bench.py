@@ -80,3 +80,17 @@ def test_benchmark_meets_the_published_targets_on_held_out_seeds() -> None:
             seed,
             result.hard_negative_fp,
         )
+
+
+def test_cli_output_is_utf8_even_when_the_platform_default_is_not():
+    """On Windows a piped stdout defaults to cp1252, which cannot encode some table characters."""
+    import os
+    import subprocess
+    import sys
+
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+    out = subprocess.run(
+        [sys.executable, "-m", "inkout.cli", "coverage"], capture_output=True, env=env, check=False
+    )
+    assert out.returncode == 0, out.stderr.decode("utf-8", "replace")
+    assert "−" in out.stdout.decode("utf-8")

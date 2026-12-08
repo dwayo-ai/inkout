@@ -113,7 +113,16 @@ def _coverage(args: argparse.Namespace) -> int:
     return 0
 
 
+def _use_utf8() -> None:
+    """Read and write UTF-8 whatever the platform default is (Windows pipes use cp1252)."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    _use_utf8()
     parser = argparse.ArgumentParser(
         prog="inkout", description="Ink out personal data before it reaches the LLM."
     )
