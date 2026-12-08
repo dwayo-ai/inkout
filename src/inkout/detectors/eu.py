@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _nif(raw: str) -> Verdict:
+    return True if v.pt_nif(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -172,6 +176,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         fmt="9 digits",
         validation="11-proef",
         keyword_group="bsn",
+        weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "PT_NIF",
+        rf"{L}(?:\d{{3}}[ .\-]\d{{3}}[ .\-]\d{{3}}|\d{{9}}){R}",
+        _nif,
+        region="EU",
+        label="Portugal",
+        fmt="9 digits",
+        validation="Mod-11 check digit",
+        keyword_group="pt_nif",
         weak="ungrouped",
         priority=60,
     ),
