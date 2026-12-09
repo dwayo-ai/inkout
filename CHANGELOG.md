@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Lithuania: `LT_ASMENS_KODAS` detector for the personal code (11 digits, birth date and mod-11 check digit, keyword always required).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed

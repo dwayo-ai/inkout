@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,34 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+_LT_CENTURY = {"1": 1800, "2": 1800, "3": 1900, "4": 1900, "5": 2000, "6": 2000, "7": 2100, "8": 2100}
+
+
+def lt_asmens_check(first10: str) -> str:
+    """Check digit of a Lithuanian personal code: weights 1..9,1 then 3..9,1,2,3 if the sum mod 11 is 10."""
+    r = sum((i % 9 + 1) * (ord(c) - 48) for i, c in enumerate(first10)) % 11
+    if r == 10:
+        r = sum(((i + 2) % 9 + 1) * (ord(c) - 48) for i, c in enumerate(first10)) % 11
+    return str(r % 10)
+
+
+def lt_asmens(digits: str) -> bool:
+    """Lithuanian asmens kodas: G YYMMDD SSS C (sex/century 1 to 8, birth date, serial, check digit).
+
+    G = 9 is accepted without a date check, as python-stdnum does (no known birth date).
+    """
+    if len(digits) != 11 or not is_ascii_digits(digits):
+        return False
+    if digits[0] in _LT_CENTURY:
+        try:
+            datetime.date(_LT_CENTURY[digits[0]] + int(digits[1:3]), int(digits[3:5]), int(digits[5:7]))
+        except ValueError:
+            return False
+    elif digits[0] != "9":
+        return False
+    return lt_asmens_check(digits[:10]) == digits[10]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"

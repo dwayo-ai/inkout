@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _lt_asmens(raw: str) -> Verdict:
+    return True if v.lt_asmens(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "LT_ASMENS_KODAS",
+        rf"{L}[1-9]\d{{10}}{R}",
+        _lt_asmens,
+        region="EU",
+        label="Lithuania",
+        fmt="11 digits (sex/century, birth date, serial, check)",
+        validation="Date and weighted mod-11 check digit",
+        keyword_group="lt_ak",
+        weak="always",
         priority=60,
     ),
     RegexDetector(
