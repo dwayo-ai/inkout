@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Belgium: `BE_NRN` detector for the Rijksregisternummer / numéro de registre national (11 digits, mod-97 check digits, keyword needed when ungrouped).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed

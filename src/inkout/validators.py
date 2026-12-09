@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,33 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def be_nrn_check(first9: str, born_2000_or_later: bool = False) -> str:
+    """Check digits of a Belgian national number: 97 - (first nine digits mod 97).
+
+    For people born in 2000 or later the number is prefixed with a 2 before the modulo.
+    """
+    n = int(("2" if born_2000_or_later else "") + first9)
+    return f"{97 - n % 97:02d}"
+
+
+def be_nrn(digits: str) -> bool:
+    """Belgian Rijksregisternummer: YYMMDD, 3-digit serial, 2 check digits.
+
+    As in python-stdnum, a month field of 0 (unknown) is accepted, the day is not checked
+    (0 means unknown), and the 2000s variant of the checksum only counts for years that have
+    already started.
+    """
+    if len(digits) != 11 or not is_ascii_digits(digits) or int(digits) == 0:
+        return False
+    if int(digits[2:4]) > 12:
+        return False
+    ok_1900 = be_nrn_check(digits[:9]) == digits[9:]
+    ok_2000 = int(digits[:2]) + 2000 <= datetime.date.today().year and (
+        be_nrn_check(digits[:9], True) == digits[9:]
+    )
+    return ok_1900 or ok_2000
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
