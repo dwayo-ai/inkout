@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,31 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def se_personnummer(digits: str) -> bool:
+    """Swedish personnummer or samordningsnummer: YYMMDDNNNC or YYYYMMDDNNNC, Luhn over the last ten.
+
+    The day is 1 to 31 for a personnummer and 61 to 91 for a samordningsnummer (day + 60). With
+    two-digit years the century is unknown, so 29 February is accepted in any leap year.
+    """
+    if len(digits) not in (10, 12) or not is_ascii_digits(digits):
+        return False
+    if len(digits) == 12:
+        if digits[:2] not in ("18", "19", "20"):
+            return False
+        year = int(digits[:4])
+    else:
+        year = 2000 + int(digits[:2])  # only the leap-year rule matters here, and 2000 is leap
+    body = digits[-10:]
+    month, day = int(body[2:4]), int(body[4:6])
+    if day > 60:
+        day -= 60
+    try:
+        datetime.date(year, month, day)
+    except ValueError:
+        return False
+    return luhn(body)
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"

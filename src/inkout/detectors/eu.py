@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _se_personnummer(raw: str) -> Verdict:
+    return True if v.se_personnummer(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -172,6 +176,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         fmt="9 digits",
         validation="11-proef",
         keyword_group="bsn",
+        weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "SE_PERSONNUMMER",
+        rf"{L}(?:(?:18|19|20)\d{{2}}|\d{{2}})(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]|[6-8]\d|9[01])[-+]?\d{{4}}{R}",
+        _se_personnummer,
+        region="EU",
+        label="Sweden",
+        fmt="10 or 12 digits (birth date, serial, check)",
+        validation="Date and Luhn check digit",
+        keyword_group="se_pn",
         weak="ungrouped",
         priority=60,
     ),

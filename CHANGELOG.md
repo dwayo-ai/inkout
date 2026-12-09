@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Sweden: `SE_PERSONNUMMER` detector for the personnummer and samordningsnummer (10 or 12 digits, birth date and Luhn check digit, keyword needed when there is no separator).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed
