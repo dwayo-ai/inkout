@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _fi_hetu(raw: str) -> Verdict:
+    return True if v.fi_hetu(raw.upper()) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "FI_HETU",
+        rf"{L}[0-3]\d[01]\d{{3}}[-+A-FU-Y]\d{{3}}[0-9A-FHJ-NPR-Y]{R}",
+        _fi_hetu,
+        region="EU",
+        label="Finland",
+        fmt="11 chars (birth date, century sign, individual number, control)",
+        validation="Date and mod-31 control character",
+        keyword_group="fi_hetu",
+        weak="none",
         priority=60,
     ),
     RegexDetector(

@@ -161,6 +161,15 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "sécu",
     ),
     "bsn": ("bsn", "burgerservicenummer", "sofi", "sofinummer", "sofi-nummer"),
+    "fi_hetu": (
+        "henkilötunnus",
+        "henkilotunnus",
+        "hetu",
+        "sotu",
+        "sosiaaliturvatunnus",
+        "personbeteckning",
+        "personal identity code",
+    ),
     "es_id": (
         "dni",
         "nie",

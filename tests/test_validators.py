@@ -20,6 +20,7 @@ from stdnum.de import idnr as sd_de_idnr  # noqa: E402
 from stdnum.de import vat as sd_de_vat  # noqa: E402
 from stdnum.es import dni as sd_es_dni  # noqa: E402
 from stdnum.es import nie as sd_es_nie  # noqa: E402
+from stdnum.fi import hetu as sd_fi_hetu  # noqa: E402
 from stdnum.fr import nir as sd_fr_nir  # noqa: E402
 from stdnum.fr import tva as sd_fr_tva  # noqa: E402
 from stdnum.gb import nhs as sd_gb_nhs  # noqa: E402
@@ -112,6 +113,8 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.fi_hetu("010185-123B") and v.fi_hetu("150205A4569")
+    assert not v.fi_hetu("010185-123C") and not v.fi_hetu("320185-123B") and not v.fi_hetu("010185-001B")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -254,3 +257,26 @@ def test_codice_fiscale_and_pps_agree_with_stdnum() -> None:
         agree(v.ie_ppsn(pps), sd_ie_pps.is_valid(pps), pps, "pps")
         wrong = pps_digits + RNG.choice(letters[:22]) + second
         agree(v.ie_ppsn(wrong), sd_ie_pps.is_valid(wrong), wrong, "pps-wrong")
+
+
+def test_fi_hetu_agrees_with_stdnum() -> None:
+    rng = random.Random(548)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        fi = (
+            rng.choice(["01", "15", "28", "31"])
+            + rng.choice(["01", "02", "12"])
+            + dg(2)
+            + rng.choice("-+ABCDEFYXWVU")
+            + dg(3)
+        )
+        fi += (
+            sd_fi_hetu._calc_checksum(fi[:6] + fi[7:])
+            if rng.random() < 0.8
+            else rng.choice("0123456789ABCDEFHJKLMNPRSTUVWXY")
+        )
+        if not 900 <= int(fi[7:10]) <= 999:
+            agree(v.fi_hetu(fi), sd_fi_hetu.is_valid(fi), fi, "fi hetu")

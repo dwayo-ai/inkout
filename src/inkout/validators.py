@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,33 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+_FI_CONTROL = "0123456789ABCDEFHJKLMNPRSTUVWXY"
+_FI_CENTURY = {"+": 1800, "-": 1900, "Y": 1900, "X": 1900, "W": 1900, "V": 1900, "U": 1900}
+_FI_CENTURY.update({c: 2000 for c in "ABCDEF"})
+
+
+def fi_hetu_check(nine_digits: str) -> str:
+    """Control character of a Finnish henkilötunnus: DDMMYY + 3-digit individual number mod 31."""
+    return _FI_CONTROL[int(nine_digits) % 31]
+
+
+def fi_hetu(code: str) -> bool:
+    """Finnish henkilötunnus: DDMMYY, century sign, 3-digit individual number, control character.
+
+    Individual numbers run from 002 to 899; 900 to 999 are temporary identifiers and are rejected.
+    """
+    if len(code) != 11 or not is_ascii_digits(code[:6] + code[7:10]) or code[6] not in _FI_CENTURY:
+        return False
+    individual = int(code[7:10])
+    if not 2 <= individual <= 899:
+        return False
+    try:
+        datetime.date(_FI_CENTURY[code[6]] + int(code[4:6]), int(code[2:4]), int(code[:2]))
+    except ValueError:
+        return False
+    return fi_hetu_check(code[:6] + code[7:10]) == code[10]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"

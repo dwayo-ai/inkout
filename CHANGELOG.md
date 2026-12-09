@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Finland: `FI_HETU` detector for the henkilötunnus (DDMMYY, century sign, individual number and mod-31 control character; temporary identifiers 900 to 999 are not matched).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed
