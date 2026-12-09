@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _bg_egn(raw: str) -> Verdict:
+    return True if v.bg_egn(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "BG_EGN",
+        rf"{L}\d{{10}}{R}",
+        _bg_egn,
+        region="EU",
+        label="Bulgaria",
+        fmt="10 digits (birth date, serial, check)",
+        validation="Date and weighted mod-11 check digit",
+        keyword_group="bg_egn",
+        weak="always",
         priority=60,
     ),
     RegexDetector(

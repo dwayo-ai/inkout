@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,28 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def bg_egn_check(first9: str) -> str:
+    """Check digit of a Bulgarian EGN: weights 2 4 8 5 10 9 7 3 6, sum mod 11, a remainder of 10 gives 0."""
+    weights = (2, 4, 8, 5, 10, 9, 7, 3, 6)
+    return str(sum(w * (ord(c) - 48) for w, c in zip(weights, first9, strict=True)) % 11 % 10)
+
+
+def bg_egn(digits: str) -> bool:
+    """Bulgarian EGN: YYMMDD (month +20 for the 1800s, +40 for the 2000s), 3 digits, check digit."""
+    if len(digits) != 10 or not is_ascii_digits(digits):
+        return False
+    year, month, day = 1900 + int(digits[:2]), int(digits[2:4]), int(digits[4:6])
+    if month > 40:
+        year, month = year + 100, month - 40
+    elif month > 20:
+        year, month = year - 100, month - 20
+    try:
+        datetime.date(year, month, day)
+    except ValueError:
+        return False
+    return bg_egn_check(digits[:9]) == digits[9]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
