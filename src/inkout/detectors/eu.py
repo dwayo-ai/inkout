@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _ee_isikukood(raw: str) -> Verdict:
+    return True if v.ee_isikukood(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "EE_ISIKUKOOD",
+        rf"{L}[1-8]\d{{10}}{R}",
+        _ee_isikukood,
+        region="EU",
+        label="Estonia",
+        fmt="11 digits (sex/century, birth date, serial, check)",
+        validation="Date and weighted mod-11 check digit",
+        keyword_group="ee_ik",
+        weak="always",
         priority=60,
     ),
     RegexDetector(
