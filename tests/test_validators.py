@@ -30,6 +30,7 @@ from stdnum.in_ import pan as sd_pan  # noqa: E402
 from stdnum.it import codicefiscale as sd_cf  # noqa: E402
 from stdnum.it import iva as sd_it_iva  # noqa: E402
 from stdnum.nl import bsn as sd_bsn  # noqa: E402
+from stdnum.si import emso as sd_si_emso  # noqa: E402
 from stdnum.us import ein as sd_ein  # noqa: E402
 from stdnum.us import itin as sd_itin  # noqa: E402
 from stdnum.us import ssn as sd_ssn  # noqa: E402
@@ -112,6 +113,8 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.si_emso("0101985500011") and v.si_emso("1502855001232")
+    assert not v.si_emso("0101985500012") and not v.si_emso("3201985500010") and not v.si_emso("010198550001")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -254,3 +257,15 @@ def test_codice_fiscale_and_pps_agree_with_stdnum() -> None:
         agree(v.ie_ppsn(pps), sd_ie_pps.is_valid(pps), pps, "pps")
         wrong = pps_digits + RNG.choice(letters[:22]) + second
         agree(v.ie_ppsn(wrong), sd_ie_pps.is_valid(wrong), wrong, "pps-wrong")
+
+
+def test_si_emso_agrees_with_stdnum() -> None:
+    rng = random.Random(559)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        si = dg(13)
+        if v.si_emso_check(si[:12]) or not sd_si_emso.is_valid(si):
+            agree(v.si_emso(si), sd_si_emso.is_valid(si), si, "si emso")

@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _si_emso(raw: str) -> Verdict:
+    return True if v.si_emso(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "SI_EMSO",
+        rf"{L}\d{{13}}{R}",
+        _si_emso,
+        region="EU",
+        label="Slovenia",
+        fmt="13 digits (birth date, region, serial, check)",
+        validation="Date and weighted mod-11 check digit",
+        keyword_group="si_emso",
+        weak="always",
         priority=60,
     ),
     RegexDetector(

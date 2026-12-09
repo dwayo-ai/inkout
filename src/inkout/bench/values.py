@@ -315,6 +315,16 @@ def nl_bsn(rng: random.Random) -> str:
             return rng.choice([s, f"{s[:3]} {s[3:6]} {s[6:]}"])
 
 
+def si_emso(rng: random.Random) -> str:
+    while True:
+        year = rng.randint(1900, 2025)
+        day, month = rng.randint(1, 28), rng.randint(1, 12)
+        first12 = f"{day:02d}{month:02d}{year % 1000:03d}{rng.randint(50, 59):02d}{digits(rng, 3)}"
+        check = v.si_emso_check(first12)
+        if check:
+            return first12 + check
+
+
 def es_dni(rng: random.Random) -> str:
     n = rng.randint(10_000_000, 99_999_999)
     return f"{n}{v.es_dni_letter(n)}"
@@ -425,6 +435,7 @@ GENERATORS: dict[str, Gen] = {
     "DE_TAX_ID": de_tax_id,
     "FR_NIR": fr_nir,
     "NL_BSN": nl_bsn,
+    "SI_EMSO": si_emso,
     "ES_DNI": es_dni,
     "ES_NIE": es_nie,
     "IT_FISCAL_CODE": it_fiscal_code,

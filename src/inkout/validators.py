@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,29 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def si_emso_check(first12: str) -> str:
+    """Check digit of a Slovenian EMŠO: weights 7 6 5 4 3 2 7 6 5 4 3 2, 11 - (sum mod 11), 11 gives 0.
+
+    A remainder of 1 gives 10, which no number can carry, so it returns "" and no EMŠO matches it.
+    """
+    weights = (7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2)
+    k = 11 - sum(w * (ord(c) - 48) for w, c in zip(weights, first12, strict=True)) % 11
+    return "" if k == 10 else str(k % 11)
+
+
+def si_emso(digits: str) -> bool:
+    """Slovenian EMŠO: DDMMYYY RR BBB K (birth date with a three-digit year, region, serial, check)."""
+    if len(digits) != 13 or not is_ascii_digits(digits):
+        return False
+    year = int(digits[4:7])
+    year += 2000 if year < 800 else 1000
+    try:
+        datetime.date(year, int(digits[2:4]), int(digits[:2]))
+    except ValueError:
+        return False
+    return si_emso_check(digits[:12]) == digits[12]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
