@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,29 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def cz_rodne_cislo_check(first9: str) -> str:
+    """Check digit of a 10-digit Czech rodné číslo: the first nine digits mod 11, then mod 10."""
+    return str(int(first9) % 11 % 10)
+
+
+def cz_rodne_cislo(digits: str) -> bool:
+    """Czech rodné číslo (10 digits, issued from 1954): YYMMDD/SSSC.
+
+    The month carries +50 for women and +20 when the serial numbers of a day ran out (since 2004).
+    Nine-digit numbers (before 1954) have no check digit and are not matched.
+    """
+    if len(digits) != 10 or not is_ascii_digits(digits):
+        return False
+    yy = int(digits[:2])
+    year = 1900 + yy if yy >= 54 else 2000 + yy
+    month, day = int(digits[2:4]) % 50 % 20, int(digits[4:6])
+    try:
+        datetime.date(year, month, day)
+    except ValueError:
+        return False
+    return cz_rodne_cislo_check(digits[:9]) == digits[9]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"

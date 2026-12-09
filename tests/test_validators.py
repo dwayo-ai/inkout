@@ -16,6 +16,7 @@ stdnum = pytest.importorskip("stdnum")
 from stdnum import iban as sd_iban  # noqa: E402
 from stdnum import luhn as sd_luhn  # noqa: E402
 from stdnum import verhoeff as sd_verhoeff  # noqa: E402
+from stdnum.cz import rc as sd_cz_rc  # noqa: E402
 from stdnum.de import idnr as sd_de_idnr  # noqa: E402
 from stdnum.de import vat as sd_de_vat  # noqa: E402
 from stdnum.es import dni as sd_es_dni  # noqa: E402
@@ -112,6 +113,12 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.cz_rodne_cislo("8501011233") and v.cz_rodne_cislo("8551011238")
+    assert (
+        not v.cz_rodne_cislo("8501011234")
+        and not v.cz_rodne_cislo("8513011233")
+        and not v.cz_rodne_cislo("850101123")
+    )
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -254,3 +261,14 @@ def test_codice_fiscale_and_pps_agree_with_stdnum() -> None:
         agree(v.ie_ppsn(pps), sd_ie_pps.is_valid(pps), pps, "pps")
         wrong = pps_digits + RNG.choice(letters[:22]) + second
         agree(v.ie_ppsn(wrong), sd_ie_pps.is_valid(wrong), wrong, "pps-wrong")
+
+
+def test_cz_rodne_cislo_agrees_with_stdnum() -> None:
+    rng = random.Random(1101)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        cz = dg(10)
+        agree(v.cz_rodne_cislo(cz), sd_cz_rc.is_valid(cz), cz, "cz rc")

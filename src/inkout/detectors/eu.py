@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _cz_rodne_cislo(raw: str) -> Verdict:
+    return True if v.cz_rodne_cislo(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -172,6 +176,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         fmt="9 digits",
         validation="11-proef",
         keyword_group="bsn",
+        weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "CZ_RODNE_CISLO",
+        rf"{L}\d{{6}}/?\d{{4}}{R}",
+        _cz_rodne_cislo,
+        region="EU",
+        label="Czech Republic",
+        fmt="10 digits (birth date, serial, check)",
+        validation="Date and mod-11 check digit",
+        keyword_group="cz_rc",
         weak="ungrouped",
         priority=60,
     ),

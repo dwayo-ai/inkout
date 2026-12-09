@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Czech Republic: `CZ_RODNE_CISLO` detector for the rodné číslo (10 digits, birth date and mod-11 check digit, keyword needed when ungrouped; nine-digit numbers from before 1954 are not matched).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed

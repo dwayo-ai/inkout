@@ -315,6 +315,16 @@ def nl_bsn(rng: random.Random) -> str:
             return rng.choice([s, f"{s[:3]} {s[3:6]} {s[6:]}"])
 
 
+def cz_rodne_cislo(rng: random.Random) -> str:
+    while True:
+        year = rng.randint(1954, 2025)
+        month = rng.randint(1, 12) + rng.choice((0, 50))
+        first9 = f"{year % 100:02d}{month:02d}{rng.randint(1, 28):02d}{digits(rng, 3)}"
+        s = first9 + v.cz_rodne_cislo_check(first9)
+        if v.cz_rodne_cislo(s):
+            return rng.choice([s, f"{s[:6]}/{s[6:]}"])
+
+
 def es_dni(rng: random.Random) -> str:
     n = rng.randint(10_000_000, 99_999_999)
     return f"{n}{v.es_dni_letter(n)}"
@@ -425,6 +435,7 @@ GENERATORS: dict[str, Gen] = {
     "DE_TAX_ID": de_tax_id,
     "FR_NIR": fr_nir,
     "NL_BSN": nl_bsn,
+    "CZ_RODNE_CISLO": cz_rodne_cislo,
     "ES_DNI": es_dni,
     "ES_NIE": es_nie,
     "IT_FISCAL_CODE": it_fiscal_code,
