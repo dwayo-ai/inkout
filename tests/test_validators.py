@@ -30,6 +30,7 @@ from stdnum.in_ import pan as sd_pan  # noqa: E402
 from stdnum.it import codicefiscale as sd_cf  # noqa: E402
 from stdnum.it import iva as sd_it_iva  # noqa: E402
 from stdnum.nl import bsn as sd_bsn  # noqa: E402
+from stdnum.pl import pesel as sd_pesel  # noqa: E402
 from stdnum.pt import nif as sd_pt_nif  # noqa: E402
 from stdnum.us import ein as sd_ein  # noqa: E402
 from stdnum.us import itin as sd_itin  # noqa: E402
@@ -113,6 +114,10 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.pl_pesel("44051401359") and not v.pl_pesel("44051401358")
+    assert v.pl_pesel("02270803624")  # 2002-07-08: the month carries the century (+20 for the 2000s)
+    assert not v.pl_pesel("44131401359") and not v.pl_pesel("4405140135")
+    assert not v.pl_pesel("99023001235")  # 30 February
     assert v.pt_nif("999999990") and v.pt_nif("501964843")
     assert not v.pt_nif("999999991") and not v.pt_nif("012345678") and not v.pt_nif("12345678")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
@@ -209,6 +214,8 @@ def test_eu_numbers_agree_with_stdnum() -> None:
         agree(v.nl_bsn(s), sd_bsn.is_valid(s), s, "bsn")
         pt = digits(9)
         agree(v.pt_nif(pt), sd_pt_nif.is_valid(pt), pt, "pt nif")
+        pesel = digits(11)
+        agree(v.pl_pesel(pesel), sd_pesel.is_valid(pesel), pesel, "pesel")
         d = digits(8)
         dni = d + RNG.choice("TRWAGMYFPDXBNJZSQVHLCKE")
         agree(v.es_dni(dni), sd_es_dni.is_valid(dni), dni, "dni")

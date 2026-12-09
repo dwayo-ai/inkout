@@ -174,6 +174,14 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "tax number",
         "tax id",
     ),
+    "pl_pesel": (
+        "pesel",
+        "numer pesel",
+        "nr pesel",
+        "numer ewidencyjny",
+        "nr ewidencyjny",
+        "powszechny elektroniczny system ewidencji ludno\u015bci",
+    ),
     "es_id": (
         "dni",
         "nie",

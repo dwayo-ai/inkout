@@ -181,6 +181,7 @@ P0 entities ship in 0.1.0. "Context" means the match also needs a nearby keyword
 | France | FR_NIR | 15 digits (13 + key) | Key = 97 − (number mod 97) | P0 |
 | Netherlands | NL_BSN | 9 digits | 11-proef | P0 |
 | Portugal | PT_NIF | 9 digits | Mod-11 check digit | P0 |
+| Poland | PL_PESEL | 11 digits (date of birth + serial + check) | Date and mod-10 check digit; context required | P0 |
 | Spain | ES_DNI | 8 digits + letter | Mod-23 letter | P0 |
 | Spain | ES_NIE | X-Y-Z + 7 digits + letter | Mod-23 letter | P0 |
 | Italy | IT_FISCAL_CODE | 16 chars | Check character | P0 |
@@ -212,48 +213,49 @@ Synthetic benchmark: 2000 documents, seed 7.
 
 | Entity | Tier | Precision | Recall | F1 | TP | FP | FN |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| API_KEY | P1 | 1.000 | 1.000 | 1.000 | 56 | 0 | 0 |
-| CREDIT_CARD | P0 | 0.975 | 1.000 | 0.987 | 118 | 3 | 0 |
-| DATE_OF_BIRTH | P1 | 1.000 | 1.000 | 1.000 | 359 | 0 | 0 |
-| DE_TAX_ID | P0 | 1.000 | 0.838 | 0.912 | 57 | 0 | 11 |
-| EMAIL_ADDRESS | P0 | 1.000 | 1.000 | 1.000 | 541 | 0 | 0 |
-| ES_DNI | P0 | 1.000 | 1.000 | 1.000 | 48 | 0 | 0 |
-| ES_NIE | P0 | 1.000 | 1.000 | 1.000 | 48 | 0 | 0 |
-| EU_VAT | P0 | 1.000 | 1.000 | 1.000 | 107 | 0 | 0 |
-| FR_NIR | P0 | 1.000 | 1.000 | 1.000 | 30 | 0 | 0 |
-| IBAN_CODE | P0 | 1.000 | 1.000 | 1.000 | 208 | 0 | 0 |
-| IE_PPSN | P0 | 1.000 | 1.000 | 1.000 | 42 | 0 | 0 |
+| API_KEY | P1 | 1.000 | 1.000 | 1.000 | 49 | 0 | 0 |
+| CREDIT_CARD | P0 | 0.986 | 1.000 | 0.993 | 137 | 2 | 0 |
+| DATE_OF_BIRTH | P1 | 1.000 | 1.000 | 1.000 | 339 | 0 | 0 |
+| DE_TAX_ID | P0 | 1.000 | 0.731 | 0.845 | 49 | 0 | 18 |
+| EMAIL_ADDRESS | P0 | 1.000 | 1.000 | 1.000 | 520 | 0 | 0 |
+| ES_DNI | P0 | 1.000 | 1.000 | 1.000 | 35 | 0 | 0 |
+| ES_NIE | P0 | 1.000 | 1.000 | 1.000 | 35 | 0 | 0 |
+| EU_VAT | P0 | 1.000 | 1.000 | 1.000 | 102 | 0 | 0 |
+| FR_NIR | P0 | 1.000 | 1.000 | 1.000 | 26 | 0 | 0 |
+| IBAN_CODE | P0 | 1.000 | 1.000 | 1.000 | 262 | 0 | 0 |
+| IE_PPSN | P0 | 1.000 | 1.000 | 1.000 | 37 | 0 | 0 |
 | IN_AADHAAR | P0 | 1.000 | 0.911 | 0.953 | 143 | 0 | 14 |
-| IN_AADHAAR_MASKED | P0 | 1.000 | 1.000 | 1.000 | 44 | 0 | 0 |
-| IN_ABHA | P1 | 1.000 | 0.979 | 0.989 | 46 | 0 | 1 |
-| IN_BANK_ACCOUNT | P0 | 1.000 | 0.954 | 0.976 | 83 | 0 | 4 |
-| IN_GSTIN | P0 | 1.000 | 1.000 | 1.000 | 30 | 0 | 0 |
-| IN_IFSC | P0 | 1.000 | 1.000 | 1.000 | 87 | 0 | 0 |
-| IN_PAN | P0 | 1.000 | 1.000 | 1.000 | 166 | 0 | 0 |
-| IN_PASSPORT | P1 | 1.000 | 1.000 | 1.000 | 47 | 0 | 0 |
-| IN_PHONE | P0 | 0.991 | 0.995 | 0.993 | 214 | 2 | 1 |
-| IN_PIN_CODE | P1 | 1.000 | 1.000 | 1.000 | 46 | 0 | 0 |
-| IN_UPI_ID | P0 | 1.000 | 1.000 | 1.000 | 154 | 0 | 0 |
-| IN_VOTER_ID | P1 | 1.000 | 1.000 | 1.000 | 47 | 0 | 0 |
-| IP_ADDRESS | P0 | 1.000 | 1.000 | 1.000 | 164 | 0 | 0 |
-| IT_FISCAL_CODE | P0 | 1.000 | 1.000 | 1.000 | 37 | 0 | 0 |
-| NL_BSN | P0 | 0.975 | 1.000 | 0.987 | 39 | 1 | 0 |
-| PHONE_NUMBER | P0 | 1.000 | 1.000 | 1.000 | 449 | 0 | 0 |
-| PT_NIF | P0 | 1.000 | 0.970 | 0.985 | 32 | 0 | 1 |
-| UK_NHS | P1 | 1.000 | 1.000 | 1.000 | 435 | 0 | 0 |
-| UK_NINO | P1 | 1.000 | 1.000 | 1.000 | 228 | 0 | 0 |
-| US_EIN | P0 | 1.000 | 1.000 | 1.000 | 57 | 0 | 0 |
-| US_ITIN | P0 | 1.000 | 1.000 | 1.000 | 62 | 0 | 0 |
-| US_MBI | P1 | 1.000 | 1.000 | 1.000 | 48 | 0 | 0 |
-| US_PHONE | P0 | 1.000 | 1.000 | 1.000 | 135 | 0 | 0 |
-| US_ROUTING | P0 | 1.000 | 1.000 | 1.000 | 57 | 0 | 0 |
-| US_SSN | P0 | 1.000 | 0.904 | 0.949 | 188 | 0 | 20 |
+| IN_AADHAAR_MASKED | P0 | 1.000 | 1.000 | 1.000 | 50 | 0 | 0 |
+| IN_ABHA | P1 | 1.000 | 0.978 | 0.989 | 44 | 0 | 1 |
+| IN_BANK_ACCOUNT | P0 | 1.000 | 0.944 | 0.971 | 102 | 0 | 6 |
+| IN_GSTIN | P0 | 1.000 | 1.000 | 1.000 | 44 | 0 | 0 |
+| IN_IFSC | P0 | 1.000 | 1.000 | 1.000 | 108 | 0 | 0 |
+| IN_PAN | P0 | 1.000 | 1.000 | 1.000 | 173 | 0 | 0 |
+| IN_PASSPORT | P1 | 1.000 | 1.000 | 1.000 | 45 | 0 | 0 |
+| IN_PHONE | P0 | 0.981 | 1.000 | 0.990 | 258 | 5 | 0 |
+| IN_PIN_CODE | P1 | 1.000 | 1.000 | 1.000 | 52 | 0 | 0 |
+| IN_UPI_ID | P0 | 1.000 | 1.000 | 1.000 | 137 | 0 | 0 |
+| IN_VOTER_ID | P1 | 1.000 | 1.000 | 1.000 | 45 | 0 | 0 |
+| IP_ADDRESS | P0 | 1.000 | 1.000 | 1.000 | 165 | 0 | 0 |
+| IT_FISCAL_CODE | P0 | 1.000 | 1.000 | 1.000 | 35 | 0 | 0 |
+| NL_BSN | P0 | 0.976 | 1.000 | 0.988 | 41 | 1 | 0 |
+| PHONE_NUMBER | P0 | 1.000 | 1.000 | 1.000 | 464 | 0 | 0 |
+| PL_PESEL | P0 | 1.000 | 1.000 | 1.000 | 38 | 0 | 0 |
+| PT_NIF | P0 | 1.000 | 0.971 | 0.985 | 33 | 0 | 1 |
+| UK_NHS | P1 | 1.000 | 1.000 | 1.000 | 416 | 0 | 0 |
+| UK_NINO | P1 | 1.000 | 1.000 | 1.000 | 216 | 0 | 0 |
+| US_EIN | P0 | 1.000 | 1.000 | 1.000 | 45 | 0 | 0 |
+| US_ITIN | P0 | 1.000 | 1.000 | 1.000 | 48 | 0 | 0 |
+| US_MBI | P1 | 1.000 | 1.000 | 1.000 | 49 | 0 | 0 |
+| US_PHONE | P0 | 1.000 | 1.000 | 1.000 | 119 | 0 | 0 |
+| US_ROUTING | P0 | 1.000 | 1.000 | 1.000 | 45 | 0 | 0 |
+| US_SSN | P0 | 1.000 | 0.947 | 0.973 | 161 | 0 | 9 |
 
 | Metric | Result | Target |
 | --- | --- | --- |
 | Precision, P0 entities (micro) | 0.998 | ≥ 0.98 |
-| Recall, P0 entities (micro) | 0.985 | ≥ 0.95 |
-| False positives on hard negatives | 0.00% (0 of 2243) | ≤ 1% |
+| Recall, P0 entities (micro) | 0.986 | ≥ 0.95 |
+| False positives on hard negatives | 0.00% (0 of 2183) | ≤ 1% |
 <!-- bench:end -->
 
 Speed (Apple M2, Python 3.13, core only, no NER): about 0.2 ms for 2 KB of ordinary prose, and about 4.3 ms for the benchmark's 2 KB documents, which are unusually dense (around 48 findings each). Import takes about 40 ms. Run `inkout bench` to measure your own machine.
