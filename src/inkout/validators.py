@@ -473,6 +473,13 @@ def nl_bsn(digits: str) -> bool:
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
 
 
+def hr_oib(digits: str) -> bool:
+    """Croatian OIB: 11 digits, ISO 7064 MOD 11,10 check digit."""
+    if len(digits) != 11 or not is_ascii_digits(digits):
+        return False
+    return str(iso7064_mod11_10_check(digits[:10])) == digits[10]
+
+
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
 
 

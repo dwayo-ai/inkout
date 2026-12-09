@@ -315,6 +315,11 @@ def nl_bsn(rng: random.Random) -> str:
             return rng.choice([s, f"{s[:3]} {s[3:6]} {s[6:]}"])
 
 
+def hr_oib(rng: random.Random) -> str:
+    first10 = digits(rng, 10)
+    return first10 + str(v.iso7064_mod11_10_check(first10))
+
+
 def es_dni(rng: random.Random) -> str:
     n = rng.randint(10_000_000, 99_999_999)
     return f"{n}{v.es_dni_letter(n)}"
@@ -425,6 +430,7 @@ GENERATORS: dict[str, Gen] = {
     "DE_TAX_ID": de_tax_id,
     "FR_NIR": fr_nir,
     "NL_BSN": nl_bsn,
+    "HR_OIB": hr_oib,
     "ES_DNI": es_dni,
     "ES_NIE": es_nie,
     "IT_FISCAL_CODE": it_fiscal_code,

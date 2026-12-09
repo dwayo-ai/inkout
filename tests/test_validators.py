@@ -23,6 +23,7 @@ from stdnum.es import nie as sd_es_nie  # noqa: E402
 from stdnum.fr import nir as sd_fr_nir  # noqa: E402
 from stdnum.fr import tva as sd_fr_tva  # noqa: E402
 from stdnum.gb import nhs as sd_gb_nhs  # noqa: E402
+from stdnum.hr import oib as sd_hr_oib  # noqa: E402
 from stdnum.ie import pps as sd_ie_pps  # noqa: E402
 from stdnum.in_ import aadhaar as sd_aadhaar  # noqa: E402
 from stdnum.in_ import gstin as sd_gstin  # noqa: E402
@@ -112,6 +113,8 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.hr_oib("69521012341") and v.hr_oib("69521012350")
+    assert not v.hr_oib("69521012342") and not v.hr_oib("6952101234") and not v.hr_oib("695210123410")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -254,3 +257,14 @@ def test_codice_fiscale_and_pps_agree_with_stdnum() -> None:
         agree(v.ie_ppsn(pps), sd_ie_pps.is_valid(pps), pps, "pps")
         wrong = pps_digits + RNG.choice(letters[:22]) + second
         agree(v.ie_ppsn(wrong), sd_ie_pps.is_valid(wrong), wrong, "pps-wrong")
+
+
+def test_hr_oib_agrees_with_stdnum() -> None:
+    rng = random.Random(467)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        hr = dg(11)
+        agree(v.hr_oib(hr), sd_hr_oib.is_valid(hr), hr, "hr oib")

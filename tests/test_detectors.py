@@ -59,6 +59,7 @@ POSITIVE = [
     ("65 929 970 489", "DE_TAX_ID"),
     ("sécurité sociale 2 55 08 14 168 025 38", "FR_NIR"),
     ("BSN 111222333", "NL_BSN"),
+    ("OIB 69521012341", "HR_OIB"),
     ("DNI 12345678Z", "ES_DNI"),
     ("NIE X1234567L", "ES_NIE"),
     ("codice fiscale RSSMRA85T10A562S", "IT_FISCAL_CODE"),

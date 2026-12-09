@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _hr_oib(raw: str) -> Verdict:
+    return True if v.hr_oib(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "HR_OIB",
+        rf"{L}\d{{11}}{R}",
+        _hr_oib,
+        region="EU",
+        label="Croatia",
+        fmt="11 digits",
+        validation="ISO 7064 MOD 11,10 check digit",
+        keyword_group="hr_oib",
+        weak="always",
         priority=60,
     ),
     RegexDetector(

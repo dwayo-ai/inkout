@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Croatia: `HR_OIB` detector for the OIB (11 digits, ISO 7064 MOD 11,10 check digit, keyword always required).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed
