@@ -161,6 +161,15 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "sécu",
     ),
     "bsn": ("bsn", "burgerservicenummer", "sofi", "sofinummer", "sofi-nummer"),
+    "at_svnr": (
+        "sozialversicherungsnummer",
+        "versicherungsnummer",
+        "svnr",
+        "sv-nummer",
+        "sv nummer",
+        "svn",
+        "social insurance number",
+    ),
     "es_id": (
         "dni",
         "nie",

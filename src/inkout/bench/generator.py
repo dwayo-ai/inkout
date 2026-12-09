@@ -178,6 +178,7 @@ EU_TEMPLATES = [
         "Mon numéro de sécurité sociale est [[FR_NIR]]; vous pouvez me joindre au [[PHONE_NUMBER]]. Commande [[NEG:order]].",
     ),
     ("kyc_form", "BSN [[NL_BSN]] en IBAN [[IBAN_CODE]]. Telefoon [[PHONE_NUMBER]]."),
+    ("kyc_form", "Sozialversicherungsnummer [[AT_SVNR]], IBAN [[IBAN_CODE]]. Telefon [[PHONE_NUMBER]]."),
     (
         "support_chat",
         "Mi DNI es [[ES_DNI]] y mi NIE [[ES_NIE]]. Teléfono [[PHONE_NUMBER]]. Pedido [[NEG:order]].",

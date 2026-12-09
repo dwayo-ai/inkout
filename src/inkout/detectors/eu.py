@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _at_svnr(raw: str) -> Verdict:
+    return True if v.at_svnr(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -172,6 +176,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         fmt="9 digits",
         validation="11-proef",
         keyword_group="bsn",
+        weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "AT_SVNR",
+        rf"{L}\d{{4}}[ ]?\d{{6}}{R}",
+        _at_svnr,
+        region="EU",
+        label="Austria",
+        fmt="10 digits (serial, check, birth date)",
+        validation="Mod-11 check digit and date",
+        keyword_group="at_svnr",
         weak="ungrouped",
         priority=60,
     ),

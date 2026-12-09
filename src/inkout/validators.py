@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,31 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def at_svnr_check(number: str) -> str:
+    """Check digit of an Austrian Sozialversicherungsnummer: weights 3 7 9 0 5 8 4 2 1 6, mod 11.
+
+    The fourth digit is the check digit and carries weight 0, so it may be given as any digit.
+    A remainder of 10 gives "" because no number can carry it.
+    """
+    weights = (3, 7, 9, 0, 5, 8, 4, 2, 1, 6)
+    r = sum(w * (ord(c) - 48) for w, c in zip(weights, number, strict=True)) % 11
+    return "" if r == 10 else str(r)
+
+
+def at_svnr(digits: str) -> bool:
+    """Austrian Sozialversicherungsnummer: NNN C DDMMYY (serial, check digit, birth date).
+
+    The birth date must be a real date; with a two-digit year, 29 February is accepted in leap years.
+    """
+    if len(digits) != 10 or not is_ascii_digits(digits) or digits[0] == "0":
+        return False
+    try:
+        datetime.date(2000 + int(digits[8:]), int(digits[6:8]), int(digits[4:6]))
+    except ValueError:
+        return False
+    return at_svnr_check(digits) == digits[3]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
