@@ -72,6 +72,10 @@ def _nif(raw: str) -> Verdict:
     return True if v.pt_nif(_D(raw)) else None
 
 
+def _pesel(raw: str) -> Verdict:
+    return True if v.pl_pesel(raw) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -189,6 +193,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="Mod-11 check digit",
         keyword_group="pt_nif",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "PL_PESEL",
+        rf"{L}\d{{11}}{R}",
+        _pesel,
+        region="EU",
+        label="Poland",
+        fmt="11 digits (date of birth + serial + check)",
+        validation="Date and mod-10 check digit; context required",
+        keyword_group="pl_pesel",
+        weak="always",
         priority=60,
     ),
     RegexDetector(

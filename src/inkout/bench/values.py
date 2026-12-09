@@ -321,6 +321,17 @@ def pt_nif(rng: random.Random) -> str:
     return rng.choice([s, f"{s[:3]} {s[3:6]} {s[6:]}"])
 
 
+def pl_pesel(rng: random.Random) -> str:
+    while True:
+        year = rng.randint(1900, 2099)
+        month = rng.randint(1, 12) + (20 if year >= 2000 else 0)
+        s9 = f"{year % 100:02d}{month:02d}{rng.randint(1, 28):02d}{digits(rng, 3)}"
+        s = s9 + digits(rng, 1)
+        s = s + v.pl_pesel_check(s)
+        if v.pl_pesel(s):
+            return s
+
+
 def es_dni(rng: random.Random) -> str:
     n = rng.randint(10_000_000, 99_999_999)
     return f"{n}{v.es_dni_letter(n)}"
@@ -431,6 +442,7 @@ GENERATORS: dict[str, Gen] = {
     "DE_TAX_ID": de_tax_id,
     "FR_NIR": fr_nir,
     "NL_BSN": nl_bsn,
+    "PL_PESEL": pl_pesel,
     "PT_NIF": pt_nif,
     "ES_DNI": es_dni,
     "ES_NIE": es_nie,

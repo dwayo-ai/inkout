@@ -7,6 +7,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Added
 
 - Portugal: `PT_NIF` detector for the NIF/NIPC (9 digits, mod-11 check digit, keyword needed when ungrouped).
+- Poland: `PL_PESEL` detector for the PESEL number (11 digits, date and mod-10 check digit, keyword always required).
 
 ## 0.1.1 - 2026-12-08
 

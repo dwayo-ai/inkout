@@ -486,6 +486,31 @@ def pt_nif(digits: str) -> bool:
     return pt_nif_check(digits[:8]) == digits[8]
 
 
+def pl_pesel_check(first10: str) -> str:
+    """Check digit of a PESEL: weights 1 3 7 9 repeating, (10 - sum mod 10) mod 10."""
+    weights = (1, 3, 7, 9, 1, 3, 7, 9, 1, 3)
+    total = sum(w * (ord(c) - 48) for w, c in zip(weights, first10, strict=True))
+    return str((10 - total) % 10)
+
+
+def pl_pesel(digits: str) -> bool:
+    """Polish PESEL: 11 digits, YYMMDD with the century in the month, check digit."""
+    if len(digits) != 11 or not is_ascii_digits(digits):
+        return False
+    century = int(digits[2:4]) // 20  # 0: 1900s, 1: 2000s, 2: 2100s, 3: 2200s, 4: 1800s
+    year = (1900, 2000, 2100, 2200, 1800)[century] + int(digits[:2])
+    month, day = int(digits[2:4]) % 20, int(digits[4:6])
+    if not 1 <= month <= 12 or not 1 <= day <= _days_in_month(year, month):
+        return False
+    return pl_pesel_check(digits[:10]) == digits[10]
+
+
+def _days_in_month(year: int, month: int) -> int:
+    if month == 2:
+        return 29 if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) else 28
+    return 30 if month in (4, 6, 9, 11) else 31
+
+
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"
 
 
