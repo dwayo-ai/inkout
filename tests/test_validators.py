@@ -23,6 +23,8 @@ from stdnum.es import nie as sd_es_nie  # noqa: E402
 from stdnum.fr import nir as sd_fr_nir  # noqa: E402
 from stdnum.fr import tva as sd_fr_tva  # noqa: E402
 from stdnum.gb import nhs as sd_gb_nhs  # noqa: E402
+from stdnum.gr import amka as sd_gr_amka  # noqa: E402
+from stdnum.gr import vat as sd_gr_vat  # noqa: E402
 from stdnum.ie import pps as sd_ie_pps  # noqa: E402
 from stdnum.in_ import aadhaar as sd_aadhaar  # noqa: E402
 from stdnum.in_ import gstin as sd_gstin  # noqa: E402
@@ -112,6 +114,10 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.gr_afm("094347554") and v.gr_afm("123456783")
+    assert not v.gr_afm("094347555") and not v.gr_afm("09434755") and not v.gr_afm("000000000")
+    assert v.gr_amka("01018512341") and v.gr_amka("15020512347")
+    assert not v.gr_amka("01018512342") and not v.gr_amka("32018512341") and not v.gr_amka("0101851234")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -254,3 +260,26 @@ def test_codice_fiscale_and_pps_agree_with_stdnum() -> None:
         agree(v.ie_ppsn(pps), sd_ie_pps.is_valid(pps), pps, "pps")
         wrong = pps_digits + RNG.choice(letters[:22]) + second
         agree(v.ie_ppsn(wrong), sd_ie_pps.is_valid(wrong), wrong, "pps-wrong")
+
+
+def test_gr_amka_agrees_with_stdnum() -> None:
+    rng = random.Random(530)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        gr = dg(11)
+        agree(v.gr_amka(gr), sd_gr_amka.is_valid(gr), gr, "gr amka")
+
+
+def test_gr_afm_agrees_with_stdnum() -> None:
+    rng = random.Random(460)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        gr9 = dg(9)
+        if not v.all_same(gr9):
+            agree(v.gr_afm(gr9), sd_gr_vat.is_valid(gr9), gr9, "gr afm")

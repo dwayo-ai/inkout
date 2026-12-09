@@ -161,6 +161,8 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "sécu",
     ),
     "bsn": ("bsn", "burgerservicenummer", "sofi", "sofinummer", "sofi-nummer"),
+    "gr_amka": ("amka", "αμκα", "α.μ.κ.α.", "αριθμός μητρώου κοινωνικής ασφάλισης", "social security number"),
+    "gr_afm": ("afm", "αφμ", "α.φ.μ.", "αριθμός φορολογικού μητρώου", "tax identification number", "tax id"),
     "es_id": (
         "dni",
         "nie",

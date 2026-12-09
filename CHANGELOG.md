@@ -2,6 +2,13 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Greece: `GR_AMKA` detector for the AMKA (11 digits, birth date and Luhn check digit, keyword always required).
+- Greece: `GR_AFM` detector for the AFM tax identification number (9 digits, weighted mod-11 check digit, keyword always required).
+
 ## 0.1.1 - 2026-12-08
 
 ### Changed

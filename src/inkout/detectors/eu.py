@@ -68,6 +68,14 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _gr_amka(raw: str) -> Verdict:
+    return True if v.gr_amka(_D(raw)) else None
+
+
+def _gr_afm(raw: str) -> Verdict:
+    return True if v.gr_afm(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +181,30 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "GR_AMKA",
+        rf"{L}\d{{11}}{R}",
+        _gr_amka,
+        region="EU",
+        label="Greece",
+        fmt="11 digits (birth date, serial, check)",
+        validation="Date and Luhn check digit",
+        keyword_group="gr_amka",
+        weak="always",
+        priority=60,
+    ),
+    RegexDetector(
+        "GR_AFM",
+        rf"{L}\d{{9}}{R}",
+        _gr_afm,
+        region="EU",
+        label="Greece",
+        fmt="9 digits",
+        validation="Weighted mod-11 check digit",
+        keyword_group="gr_afm",
+        weak="always",
         priority=60,
     ),
     RegexDetector(

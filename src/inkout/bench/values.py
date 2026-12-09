@@ -315,6 +315,16 @@ def nl_bsn(rng: random.Random) -> str:
             return rng.choice([s, f"{s[:3]} {s[3:6]} {s[6:]}"])
 
 
+def gr_amka(rng: random.Random) -> str:
+    first10 = f"{rng.randint(1, 28):02d}{rng.randint(1, 12):02d}{rng.randint(20, 99):02d}{digits(rng, 4)}"
+    return first10 + v.luhn_check_digit(first10)
+
+
+def gr_afm(rng: random.Random) -> str:
+    first8 = digits(rng, 8)
+    return first8 + v.gr_afm_check(first8)
+
+
 def es_dni(rng: random.Random) -> str:
     n = rng.randint(10_000_000, 99_999_999)
     return f"{n}{v.es_dni_letter(n)}"
@@ -425,6 +435,8 @@ GENERATORS: dict[str, Gen] = {
     "DE_TAX_ID": de_tax_id,
     "FR_NIR": fr_nir,
     "NL_BSN": nl_bsn,
+    "GR_AFM": gr_afm,
+    "GR_AMKA": gr_amka,
     "ES_DNI": es_dni,
     "ES_NIE": es_nie,
     "IT_FISCAL_CODE": it_fiscal_code,

@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,38 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+def gr_amka(digits: str) -> bool:
+    """Greek AMKA: DDMMYY birth date, 4 more digits, Luhn check digit.
+
+    The century is not encoded, so the date must be valid in the 1900s or the 2000s.
+    """
+    if len(digits) != 11 or not is_ascii_digits(digits) or not luhn(digits):
+        return False
+    day, month, yy = int(digits[:2]), int(digits[2:4]), int(digits[4:6])
+    for century in (1900, 2000):
+        try:
+            datetime.date(century + yy, month, day)
+        except ValueError:
+            continue
+        return True
+    return False
+
+
+def gr_afm_check(first8: str) -> str:
+    """Check digit of a Greek AFM: weights 2^8 down to 2^1 over the first eight digits, mod 11, mod 10."""
+    total = 0
+    for c in first8:
+        total = total * 2 + (ord(c) - 48)
+    return str(total * 2 % 11 % 10)
+
+
+def gr_afm(digits: str) -> bool:
+    """Greek AFM (tax identification number): 9 digits, weighted mod-11 check digit."""
+    if len(digits) != 9 or not is_ascii_digits(digits) or all_same(digits):
+        return False
+    return gr_afm_check(digits[:8]) == digits[8]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"

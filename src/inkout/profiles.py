@@ -37,6 +37,8 @@ CATEGORY: dict[str, str] = {
     "DE_TAX_ID": "government_id",
     "FR_NIR": "government_id",
     "NL_BSN": "government_id",
+    "GR_AFM": "government_id",
+    "GR_AMKA": "government_id",
     "ES_DNI": "government_id",
     "ES_NIE": "government_id",
     "IT_FISCAL_CODE": "government_id",
@@ -58,6 +60,8 @@ _IN = {e for e in CATEGORY if e.startswith("IN_")}
 _EU = {
     "EU_VAT", "DE_TAX_ID", "FR_NIR", "NL_BSN", "ES_DNI", "ES_NIE", "IT_FISCAL_CODE", "IE_PPSN",
     "UK_NINO", "UK_NHS",
+    "GR_AMKA",
+    "GR_AFM",
 }  # fmt: skip
 
 _LABELS = {
