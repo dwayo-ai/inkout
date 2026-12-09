@@ -7,6 +7,7 @@ check digit or character; the benchmark generator uses them to build valid value
 
 from __future__ import annotations
 
+import datetime
 import re
 
 _VERHOEFF_D = (
@@ -471,6 +472,35 @@ def nl_bsn(digits: str) -> bool:
         return False
     weights = (9, 8, 7, 6, 5, 4, 3, 2, -1)
     return sum(w * (ord(c) - 48) for w, c in zip(weights, digits, strict=True)) % 11 == 0
+
+
+_RO_COUNTIES = frozenset([f"{n:02d}" for n in range(1, 49)] + ["51", "52", "70", "80", "81", "82", "83"])
+_RO_CENTURY = {"1": 1900, "2": 1900, "3": 1800, "4": 1800, "5": 2000, "6": 2000}
+
+
+def ro_cnp_check(first12: str) -> str:
+    """Check digit of a Romanian CNP: weights 279146358279, sum mod 11, a remainder of 10 gives 1."""
+    weights = (2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9)
+    r = sum(w * (ord(c) - 48) for w, c in zip(weights, first12, strict=True)) % 11
+    return "1" if r == 10 else str(r)
+
+
+def ro_cnp(digits: str) -> bool:
+    """Romanian CNP: S YYMMDD JJ NNN C (sex/century, birth date, county, serial, check digit).
+
+    S is 1 to 9. Like python-stdnum, S in 7 to 9 (foreign residents and other foreigners)
+    is read as 19YY, since the century is not encoded for them.
+    """
+    if len(digits) != 13 or not is_ascii_digits(digits) or digits[0] == "0":
+        return False
+    year = _RO_CENTURY.get(digits[0], 1900) + int(digits[1:3])
+    try:
+        datetime.date(year, int(digits[3:5]), int(digits[5:7]))
+    except ValueError:
+        return False
+    if digits[7:9] not in _RO_COUNTIES:
+        return False
+    return ro_cnp_check(digits[:12]) == digits[12]
 
 
 _ES_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"

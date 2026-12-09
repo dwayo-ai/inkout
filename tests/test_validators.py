@@ -30,6 +30,7 @@ from stdnum.in_ import pan as sd_pan  # noqa: E402
 from stdnum.it import codicefiscale as sd_cf  # noqa: E402
 from stdnum.it import iva as sd_it_iva  # noqa: E402
 from stdnum.nl import bsn as sd_bsn  # noqa: E402
+from stdnum.ro import cnp as sd_ro_cnp  # noqa: E402
 from stdnum.us import ein as sd_ein  # noqa: E402
 from stdnum.us import itin as sd_itin  # noqa: E402
 from stdnum.us import ssn as sd_ssn  # noqa: E402
@@ -112,6 +113,8 @@ def test_india_vectors() -> None:
 
 def test_eu_vectors() -> None:
     assert v.nl_bsn("111222333") and not v.nl_bsn("111222334")
+    assert v.ro_cnp("1850101400113") and v.ro_cnp("5020708400124")
+    assert not v.ro_cnp("1850101400114") and not v.ro_cnp("1851301400113") and not v.ro_cnp("185010140011")
     assert v.es_dni("12345678Z") and not v.es_dni("12345678A")
     assert v.es_nie("X1234567L")
     assert v.it_fiscal_code("RSSMRA85T10A562S") and not v.it_fiscal_code("RSSMRA85T10A562X")
@@ -254,3 +257,14 @@ def test_codice_fiscale_and_pps_agree_with_stdnum() -> None:
         agree(v.ie_ppsn(pps), sd_ie_pps.is_valid(pps), pps, "pps")
         wrong = pps_digits + RNG.choice(letters[:22]) + second
         agree(v.ie_ppsn(wrong), sd_ie_pps.is_valid(wrong), wrong, "pps-wrong")
+
+
+def test_ro_cnp_agrees_with_stdnum() -> None:
+    rng = random.Random(481)
+
+    def dg(n: int) -> str:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+
+    for _ in range(3000):
+        ro = rng.choice("123456789") + dg(12)
+        agree(v.ro_cnp(ro), sd_ro_cnp.is_valid(ro), ro, "ro cnp")

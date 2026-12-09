@@ -68,6 +68,10 @@ def _bsn(raw: str) -> Verdict:
     return True if v.nl_bsn(_D(raw)) else None
 
 
+def _ro_cnp(raw: str) -> Verdict:
+    return True if v.ro_cnp(_D(raw)) else None
+
+
 def _dni(raw: str) -> Verdict:
     return True if v.es_dni(re.sub(r"[ \-]", "", raw).upper()) else None
 
@@ -173,6 +177,18 @@ EU_DETECTORS: tuple[Detector, ...] = (
         validation="11-proef",
         keyword_group="bsn",
         weak="ungrouped",
+        priority=60,
+    ),
+    RegexDetector(
+        "RO_CNP",
+        rf"{L}[1-9]\d{{12}}{R}",
+        _ro_cnp,
+        region="EU",
+        label="Romania",
+        fmt="13 digits (sex/century, birth date, county, serial, check)",
+        validation="Date, county and weighted mod-11 check digit",
+        keyword_group="ro_cnp",
+        weak="always",
         priority=60,
     ),
     RegexDetector(

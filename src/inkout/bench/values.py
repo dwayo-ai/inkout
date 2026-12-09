@@ -315,6 +315,19 @@ def nl_bsn(rng: random.Random) -> str:
             return rng.choice([s, f"{s[:3]} {s[3:6]} {s[6:]}"])
 
 
+def ro_cnp(rng: random.Random) -> str:
+    while True:
+        year = rng.randint(1900, 2025)
+        sex = rng.choice((1, 2)) if year < 2000 else rng.choice((5, 6))
+        first12 = (
+            f"{sex}{year % 100:02d}{rng.randint(1, 12):02d}{rng.randint(1, 28):02d}"
+            f"{rng.randint(1, 46):02d}{rng.randint(1, 999):03d}"
+        )
+        s = first12 + v.ro_cnp_check(first12)
+        if v.ro_cnp(s):
+            return s
+
+
 def es_dni(rng: random.Random) -> str:
     n = rng.randint(10_000_000, 99_999_999)
     return f"{n}{v.es_dni_letter(n)}"
@@ -425,6 +438,7 @@ GENERATORS: dict[str, Gen] = {
     "DE_TAX_ID": de_tax_id,
     "FR_NIR": fr_nir,
     "NL_BSN": nl_bsn,
+    "RO_CNP": ro_cnp,
     "ES_DNI": es_dni,
     "ES_NIE": es_nie,
     "IT_FISCAL_CODE": it_fiscal_code,
